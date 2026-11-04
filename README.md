@@ -221,10 +221,10 @@ python3 -m unittest discover -s tests -v
 python3 -m compileall -q custom_components
 ```
 
-O ediție beta anterioară menționa 97 de teste funcționale, însă sursele
-acestora **nu sunt în depozitul public** și rezultatele istorice nu au fost
-reproduse. Testele din această ediție verifică pachetul și nu necesită un cont
-real eToll. Consultă [VALIDATION.md](VALIDATION.md).
+**Integrarea a fost testată cu succes de autor în Home Assistant, folosind
+portalul eToll în funcționare.** Separat, GitHub Actions verifică automat
+compatibilitatea cu cerințele HACS/Hassfest, structura pachetului, traducerile
+și sintaxa Python. Detalii: [VALIDATION.md](VALIDATION.md).
 
 API-urile portalului eToll nu dispun de documentație publică stabilă și
 modificările lor pot necesita actualizarea integrării.

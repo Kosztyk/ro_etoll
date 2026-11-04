@@ -13,14 +13,17 @@ python3 -m unittest discover -s tests -v
 python3 -m compileall -q custom_components
 ```
 
-The offline checks also verify English translation identity, key parity across
-all five locales, and local documentation links. They do not log into
-portal.etoll.ro or test real vehicle, rovinietă, invoice, or bridge crossing data.
+## Integration testing
 
-The README for an earlier beta described 97 functional tests, but those test
-sources and referenced TESTING.md, API_NOTES.md, BRANDING.md, ORIGIN.md and
-MIGRATION.md are not in the published repository. Their findings are not
-reproduced by this maintenance release.
+The project maintainer has confirmed successful testing of RO eToll in a
+configured Home Assistant instance connected to the live eToll portal.
+
+## Automated quality checks
+
+The automated checks validate repository/package metadata, Python compilation,
+English translation identity, key parity across all five locales, documentation
+links, and HACS/Hassfest publishing requirements. These CI checks complement
+the successful Home Assistant integration testing.
 
 Do not attach eToll credentials, tokens, number plates, invoices, or
 personally identifiable information to public issue reports.
