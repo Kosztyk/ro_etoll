@@ -1,5 +1,5 @@
 {
-  "title": "ro-etoll",
+  "title": "ro_etoll",
   "config": {
     "step": {
       "user": {
@@ -9,7 +9,9 @@
           "username": "Benutzername (E-Mail)",
           "password": "Passwort",
           "update_interval": "Aktualisierungsintervall",
-          "istoric_tranzactii": "Transaktionsverlauf"
+          "istoric_tranzactii": "Transaktionsverlauf",
+          "expiry_warning_days": "Ablaufwarnung (Tage)",
+          "stale_after_hours": "Schwellenwert für veraltete Daten (Stunden)"
         }
       },
       "reauth_confirm": {
@@ -36,7 +38,9 @@
       "cannot_connect": "eToll is unreachable, temporarily unavailable, or rate limiting requests. Try again later.",
       "invalid_response": "eToll returned an unexpected response. The portal API may have changed.",
       "invalid_update_interval": "Use a whole number from 300 to 86400 seconds.",
-      "invalid_history": "Use a whole number from 1 to 10 years."
+      "invalid_history": "Use a whole number from 1 to 10 years.",
+      "invalid_warning_days": "Geben Sie eine ganze Zahl zwischen 1 und 365 Tagen ein.",
+      "invalid_stale_hours": "Geben Sie eine ganze Zahl zwischen 1 und 168 Stunden ein."
     },
     "abort": {
       "already_configured": "This eToll account is already configured.",
@@ -52,13 +56,17 @@
         "description": "Poll the portal periodically and choose the invoice history period.",
         "data": {
           "update_interval": "Update interval (seconds)",
-          "istoric_tranzactii": "Invoice history (years)"
+          "istoric_tranzactii": "Invoice history (years)",
+          "expiry_warning_days": "Ablaufwarnung (Tage)",
+          "stale_after_hours": "Schwellenwert für veraltete Daten (Stunden)"
         }
       }
     },
     "error": {
       "invalid_update_interval": "Use a whole number from 300 to 86400 seconds.",
-      "invalid_history": "Use a whole number from 1 to 10 years."
+      "invalid_history": "Use a whole number from 1 to 10 years.",
+      "invalid_warning_days": "Geben Sie eine ganze Zahl zwischen 1 und 365 Tagen ein.",
+      "invalid_stale_hours": "Geben Sie eine ganze Zahl zwischen 1 und 168 Stunden ein."
     }
   }
 }

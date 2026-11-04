@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "ro_etoll"
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 NAME = "RO eToll"
 
 def inspect_repository(root: Path = ROOT) -> list[str]:
@@ -22,7 +22,8 @@ def inspect_repository(root: Path = ROOT) -> list[str]:
     hacs_file = need("hacs.json")
     version_file = need("custom_components/ro_etoll/const.py")
     for path in ("README.md","LICENSE.txt","docs/licenta-originala-ro.md",".github/workflows/validate.yml",
-                 "VALIDATION.md","HACS_PUBLISHING.md",
+                 "VALIDATION.md","HACS_PUBLISHING.md","FAQ.md","DEBUG.md",
+                 "examples/automation_rovinieta.yaml",
                  "custom_components/ro_etoll/__init__.py",
                  "custom_components/ro_etoll/brand/icon.png"):
         need(path)

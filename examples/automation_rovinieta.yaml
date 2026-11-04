@@ -1,0 +1,28 @@
+# Exemplu: actualizează ID-ul entității cu cel generat în Home Assistant.
+# 0..14 zile: notificare când pragul este traversat și memento zilnic la 09:00.
+# Nu notifică pentru date unknown/unavailable sau pentru zile negative.
+- id: ro_etoll_avertizare_expirare_b123tst
+  alias: "RO eToll — rovinietă B123TST expiră curând"
+  description: "Notificare persistentă la mai puțin de 15 zile de expirare."
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.ro_etoll_zile_pana_la_expirare_rovinieta_b123tst
+      above: -1
+      below: 15
+    - trigger: time
+      at: "09:00:00"
+  conditions:
+    - condition: numeric_state
+      entity_id: sensor.ro_etoll_zile_pana_la_expirare_rovinieta_b123tst
+      above: -1
+      below: 15
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "RO eToll — rovinietă B123TST"
+        message: >-
+          Rovinieta pentru B123TST expiră în
+          {{ states('sensor.ro_etoll_zile_pana_la_expirare_rovinieta_b123tst') }}
+          zile. Verifică și reînnoiește rovinieta în portalul oficial.
+        notification_id: ro_etoll_expiry_b123tst
+  mode: single

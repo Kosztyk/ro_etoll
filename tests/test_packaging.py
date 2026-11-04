@@ -16,7 +16,7 @@ class PackagingTests(unittest.TestCase):
     def test_manifest_version(self):
         m=json.loads((ROOT/"custom_components/ro_etoll/manifest.json").read_text())
         self.assertEqual(m["domain"],"ro_etoll")
-        self.assertEqual(m["version"],"1.0.2")
+        self.assertEqual(m["version"],"1.0.3")
         self.assertEqual(m["dependencies"],["binary_sensor","sensor"])
     def test_hacs_name(self):
         h=json.loads((ROOT/"hacs.json").read_text())

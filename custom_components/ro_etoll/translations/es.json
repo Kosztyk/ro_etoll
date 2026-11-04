@@ -1,5 +1,5 @@
 {
-  "title": "ro-etoll",
+  "title": "ro_etoll",
   "config": {
     "step": {
       "user": {
@@ -9,7 +9,9 @@
           "username": "Usuario (correo electrónico)",
           "password": "Contraseña",
           "update_interval": "Intervalo de actualización",
-          "istoric_tranzactii": "Historial de transacciones"
+          "istoric_tranzactii": "Historial de transacciones",
+          "expiry_warning_days": "Aviso de vencimiento (días)",
+          "stale_after_hours": "Umbral de datos desactualizados (horas)"
         }
       },
       "reauth_confirm": {
@@ -36,7 +38,9 @@
       "cannot_connect": "eToll is unreachable, temporarily unavailable, or rate limiting requests. Try again later.",
       "invalid_response": "eToll returned an unexpected response. The portal API may have changed.",
       "invalid_update_interval": "Use a whole number from 300 to 86400 seconds.",
-      "invalid_history": "Use a whole number from 1 to 10 years."
+      "invalid_history": "Use a whole number from 1 to 10 years.",
+      "invalid_warning_days": "Introduce un número entero entre 1 y 365 días.",
+      "invalid_stale_hours": "Introduce un número entero entre 1 y 168 horas."
     },
     "abort": {
       "already_configured": "This eToll account is already configured.",
@@ -52,13 +56,17 @@
         "description": "Poll the portal periodically and choose the invoice history period.",
         "data": {
           "update_interval": "Update interval (seconds)",
-          "istoric_tranzactii": "Invoice history (years)"
+          "istoric_tranzactii": "Invoice history (years)",
+          "expiry_warning_days": "Aviso de vencimiento (días)",
+          "stale_after_hours": "Umbral de datos desactualizados (horas)"
         }
       }
     },
     "error": {
       "invalid_update_interval": "Use a whole number from 300 to 86400 seconds.",
-      "invalid_history": "Use a whole number from 1 to 10 years."
+      "invalid_history": "Use a whole number from 1 to 10 years.",
+      "invalid_warning_days": "Introduce un número entero entre 1 y 365 días.",
+      "invalid_stale_hours": "Introduce un número entero entre 1 y 168 horas."
     }
   }
 }

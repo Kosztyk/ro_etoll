@@ -1,19 +1,22 @@
-# ro-etoll Monitorizarea rovinietelor în Home Assistant, prin portalul CNAIR eToll.
+# RO eToll — Roviniete și servicii eToll în Home Assistant
 
 <img src="custom_components/ro_etoll/brand/icon.png" alt="Pictograma ro-etoll" width="88" />
 
 **Monitorizarea rovinietelor în Home Assistant, prin portalul CNAIR eToll.**
 
 Verifică valabilitatea rovinietei, data expirării și numărul de zile rămase,
-consultă totalurile facturilor și creează notificări de reînnoire direct din
-Home Assistant.
+monitorizează facturile, notificările și serviciile cumpărate și creează alerte
+de reînnoire direct din Home Assistant.
 
 
 ## Funcționalități
 
 - Verificarea valabilității rovinietei pentru vehiculele înregistrate în profilul eToll curent.
 - Senzori pentru data expirării și numărul de zile rămase, utilizabili în panouri și automatizări.
-- Numărul facturilor, valoarea lor totală și informații despre cont.
+- Facturi: număr, total pe interval, total lunar/anual și valoarea ultimei facturi.
+- Vehicule înregistrate, notificări eToll, servicii cumpărate și ultima achiziție.
+- Avertizare binară pentru rovinietele ce expiră curând, cu prag configurabil.
+- Ultima sincronizare reușită și avertizare privind datele învechite, pe sursă.
 - Verificarea peajelor printr-o metodă alternativă atunci când verificarea vehiculului salvat este indisponibilă.
 - Detectarea automată a vehiculelor nou înregistrate, la actualizările ulterioare.
 - Interval de actualizare și perioadă a istoricului facturilor configurabile.
@@ -79,11 +82,23 @@ Senzorii asociați unui vehicul includ numărul de înmatriculare în numele afi
 | **Rovinietă activă** | `Da` / `Nu` | Valabilitatea curentă, obținută prin verificare; dacă lipsesc datele, senzorul rămâne indisponibil. |
 | **Expirare rovinietă** | Data și ora expirării | Expirarea rovinietei selectate; sursa datelor apare în atribute. |
 | **Zile până la expirare rovinietă** | Zile | Numărul de intervale complete de 24 de ore rămase; poate fi zero în ziua expirării sau negativ după expirare. |
-| **Raport tranzacții** | Numărul facturilor | Valoarea totală a facturilor în RON și perioada selectată sunt disponibile ca atribute. |
+| **Raport tranzacții** | Numărul facturilor | Valoarea totală în RON și perioada configurată apar ca atribute. |
+| **Total facturi luna aceasta** | RON | Totalul facturilor grupate după data plății, în luna calendaristică curentă (Europe/Bucharest). |
+| **Total facturi anul acesta** | RON | Totalul facturilor grupate după data plății, în anul calendaristic curent. |
+| **Ultima factură** | RON | Valoarea celei mai recente facturi după data plății; numărul, seria și data plății apar ca atribute. |
+| **Vehicule înregistrate** | Număr | Numără vehiculele de tip CAR returnate pentru profilul curent, fără remorci. |
+| **Notificări eToll** | Număr | Numărul raportat de sumarul API; nu reprezintă neapărat notificări necitite. |
+| **Ultima notificare** | Data și ora | Ultima notificare returnată; mesajul, tipul și starea din portal apar ca atribute. |
+| **Servicii cumpărate** | Număr | Numără serviciile cu stare ACTIVE, CONSUMED sau EXPIRED, cu detalii limitate în atribute. |
+| **Ultima achiziție** | Data și ora | Cea mai recentă achiziție cu dată validă; tipul, prețul și valabilitatea apar ca atribute. |
 | **Sold peaje neexpirate** | Treceri rămase | Reprezintă un număr de treceri, nu o sumă de bani; necesită date valide despre peaje. |
 | **Treceri pod** | Numărul trecerilor | Numără trecerile returnate de verificarea peajelor; detaliile recente apar în atribute. |
 | **Stare verificare peaje** | Stare de diagnostic | Explică dacă datele despre peaje sunt disponibile, indisponibile, incomplete sau dacă verificarea a eșuat. |
 | **Restanțe treceri pod** | `Nesuportat de API` | Senzor de diagnostic dezactivat implicit; detectarea trecerilor neachitate nu este disponibilă în prezent. |
+| **Început următoare rovinietă** | Data și ora | Începutul unei roviniete viitoare confirmate de verificarea API, dacă există. |
+| **Ultima actualizare reușită (sursă)** | Data și ora | Senzori de diagnostic separați pentru vehicule, roviniete, peaje, facturi, notificări și servicii cumpărate. |
+| **Rovinietă expiră curând** | Binar (Da/Nu) | Avertizează numai pentru o rovinietă activă care expiră în pragul configurat; nu include roviniete expirate sau viitoare. |
+| **Date învechite (sursă)** | Binar (Da/Nu) | Senzori de diagnostic pentru fiecare dintre cele șase surse, activi când sincronizarea reușită este prea veche sau lipsește. |
 
 Senzorii de expirare folosesc cu prioritate datele obținute prin verificare.
 Atunci când este posibil, pot utiliza data explicită de expirare a rovinietei
@@ -97,6 +112,8 @@ Existența unei date de expirare nu confirmă, singură, că rovinieta este acti
 | --- | --- | --- |
 | Interval de actualizare | 3.600 de secunde / 1 oră | 300–86.400 de secunde |
 | Istoric facturi | 2 ani | 1–10 ani |
+| Avertizare expirare rovinietă | 15 zile | 1–365 de zile |
+| Prag pentru date învechite | 2 ore | 1–168 de ore |
 
 Modifică aceste setări din opțiunile integrării. Folosește **Reconfigurează**
 pentru a actualiza datele de autentificare. Perioada istoricului stabilește ce
@@ -177,33 +194,25 @@ al integrării. Nu publica parole, tokenuri sau capturi HAR brute în sesizăril
 [Raportează o problemă](https://github.com/Kosztyk/ro_etoll/issues) ·
 [Întrebări frecvente](FAQ.md) · [Ghid de depanare](DEBUG.md)
 
-## Funcționalități propuse
+## Funcționalități disponibile și direcții viitoare
 
-Următoarele idei sunt destinate versiunilor viitoare și **nu sunt implementate în beta.4**.
-Răspunsurile noilor puncte de acces API și semnificația câmpurilor trebuie verificate
-înainte de activarea acestor funcții.
+**Implementate în v1.0.3 (existente și în v1.0.2):** total facturi lunar/anual,
+ultima factură, numărul vehiculelor, numărul și ultima notificare, numărul
+serviciilor cumpărate și ultima achiziție, avertizarea binară pentru expirarea
+rovinietei, începutul următoarei roviniete și diagnosticul ultimei actualizări
+reușite/date învechite pentru fiecare dintre cele șase surse. Vezi tabelul
+**Senzori disponibili** pentru stările și limitările fiecăruia.
 
-| Propunere | Sursa datelor | Utilitate |
-| --- | --- | --- |
-| Totalul facturilor pe lună și pe an | `/api/invoices` | Senzori numerici în RON pentru grafice și evidența cheltuielilor. |
-| Valoarea ultimei facturi și data plății | `/api/invoices` | Afișarea celei mai recente plăți înregistrate și a valorii facturii asociate. |
-| Numărul notificărilor și ultima notificare | `/api/notifications/summary`, `/api/notifications` | Afișarea mesajelor din portal și declanșarea alertelor în HA; semnificația stării de notificare necitită trebuie încă verificată. |
-| Rovinietă care expiră curând | Datele de expirare existente | Un senzor binar cu prag de avertizare configurabil. |
-| Data de început a următoarei roviniete | `/api/tolls/verification` | Afișarea unei roviniete viitoare, atunci când răspunsul include una. |
-| Numărul serviciilor cumpărate și ultima achiziție | `/api/tolls` | Monitorizarea produselor returnate pentru profilul curent, cu tipul, prețul și datele aferente ca atribute. |
-| Numărul vehiculelor înregistrate | `/api/vehicles` | Monitorizarea numărului de vehicule din lista interogată. |
-| Ultima actualizare reușită pentru fiecare sursă | Rezultatele coordonatorului de actualizare | Indicarea separată a actualizării datelor despre rovinietă și a disponibilității datelor despre peaje. |
-
-Stările comenzilor, estimarea costului de reînnoire și statisticile călătoriilor
-sau sesiunilor cu tarifare pe kilometru necesită verificări suplimentare ale
-structurii răspunsurilor API și ale datelor disponibile în cont. Resursele geografice
-și imaginile hărților sunt date auxiliare; un punct de acces pentru geocodare nu
-oferă urmărirea vehiculului în timp real. Indicatorii de activare a funcțiilor
-(`feature flags`) descriu configurația și nu confirmă funcționarea serviciului.
+**Neimplementate:** verificarea stărilor comenzilor, estimarea costului de
+reînnoire și statisticile călătoriilor ori ale sesiunilor cu tarifare pe
+kilometru. Aceste funcții necesită confirmarea structurii și semnificației
+datelor disponibile în API-ul eToll. Resursele geografice și imaginile
+hărților nu oferă urmărirea vehiculului în timp real. Indicatorii de activare
+(`feature flags`) nu confirmă funcționarea efectivă a unui serviciu.
 
 ## Dezvoltare și informații despre proiect
 
-Versiunea **v1.0.2** include verificări automate pentru HACS și Hassfest,
+Versiunea **v1.0.3** include verificări automate pentru HACS și Hassfest,
 structura pachetului, metadatele JSON și sintaxa Python.
 
 ```bash
@@ -212,7 +221,7 @@ python3 -m unittest discover -s tests -v
 python3 -m compileall -q custom_components
 ```
 
-Versiunea beta.4 menționa anterior 97 de teste funcționale, însă sursele
+O ediție beta anterioară menționa 97 de teste funcționale, însă sursele
 acestora **nu sunt în depozitul public** și rezultatele istorice nu au fost
 reproduse. Testele din această ediție verifică pachetul și nu necesită un cont
 real eToll. Consultă [VALIDATION.md](VALIDATION.md).

@@ -1,5 +1,5 @@
 {
-  "title": "ro-etoll",
+  "title": "ro_etoll",
   "config": {
     "step": {
       "user": {
@@ -9,7 +9,9 @@
           "username": "Email / utilizator eToll",
           "password": "Parolă eToll",
           "update_interval": "Interval de actualizare (secunde)",
-          "istoric_tranzactii": "Istoric facturi (ani)"
+          "istoric_tranzactii": "Istoric facturi (ani)",
+          "expiry_warning_days": "Avertizare expirare (zile)",
+          "stale_after_hours": "Prag pentru date învechite (ore)"
         }
       },
       "reauth_confirm": {
@@ -36,7 +38,9 @@
       "cannot_connect": "eToll nu poate fi contactat, este temporar indisponibil sau limitează cererile. Încearcă mai târziu.",
       "invalid_response": "eToll a returnat un răspuns neașteptat. API-ul portalului poate fi modificat.",
       "invalid_update_interval": "Introdu un număr întreg între 300 și 86400 de secunde.",
-      "invalid_history": "Introdu un număr întreg între 1 și 10 ani."
+      "invalid_history": "Introdu un număr întreg între 1 și 10 ani.",
+      "invalid_warning_days": "Introdu un număr întreg între 1 și 365 de zile.",
+      "invalid_stale_hours": "Introdu un număr întreg între 1 și 168 de ore."
     },
     "abort": {
       "already_configured": "Acest cont eToll este deja configurat.",
@@ -52,13 +56,17 @@
         "description": "Configurează intervalul de actualizare și perioada istoricului de facturi.",
         "data": {
           "update_interval": "Interval de actualizare (secunde)",
-          "istoric_tranzactii": "Istoric facturi (ani)"
+          "istoric_tranzactii": "Istoric facturi (ani)",
+          "expiry_warning_days": "Avertizare expirare (zile)",
+          "stale_after_hours": "Prag pentru date învechite (ore)"
         }
       }
     },
     "error": {
       "invalid_update_interval": "Introdu un număr întreg între 300 și 86400 de secunde.",
-      "invalid_history": "Introdu un număr întreg între 1 și 10 ani."
+      "invalid_history": "Introdu un număr întreg între 1 și 10 ani.",
+      "invalid_warning_days": "Introdu un număr întreg între 1 și 365 de zile.",
+      "invalid_stale_hours": "Introdu un număr întreg între 1 și 168 de ore."
     }
   }
 }
